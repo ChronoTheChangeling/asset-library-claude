@@ -1,0 +1,235 @@
+/* Asset Library (Claude) — dark panel matching Foundry v13+ chrome */
+
+.asset-library-claude .alc-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  gap: 6px;
+  padding: 8px;
+  color: var(--color-text-primary, #e0dcd4);
+}
+
+.asset-library-claude .alc-bar {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.asset-library-claude .alc-bar select {
+  flex: 0 0 130px;
+  height: 28px;
+}
+
+.asset-library-claude .alc-bar input[type="text"] {
+  flex: 1;
+  height: 28px;
+}
+
+.asset-library-claude .alc-bar button {
+  flex: 0 0 30px;
+  height: 28px;
+  line-height: 1;
+}
+
+.asset-library-claude .alc-crumbs {
+  font-size: 0.85rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  align-items: center;
+  opacity: 0.9;
+}
+
+.asset-library-claude .alc-crumbs a { cursor: pointer; text-decoration: underline; }
+.asset-library-claude .alc-here { font-weight: bold; }
+.asset-library-claude .alc-sep { opacity: 0.5; }
+.asset-library-claude .alc-count { margin-left: auto; opacity: 0.6; font-size: 0.78rem; }
+
+.asset-library-claude .alc-dirs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  max-height: 92px;
+  overflow-y: auto;
+}
+
+.asset-library-claude .alc-dir {
+  font-size: 0.8rem;
+  padding: 2px 8px;
+  width: auto;
+  line-height: 1.4;
+}
+
+.asset-library-claude .alc-grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+  align-content: start;
+  padding: 4px 2px;
+}
+
+.asset-library-claude .alc-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  cursor: grab;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 4px;
+}
+
+.asset-library-claude .alc-item:hover {
+  border-color: var(--color-border-highlight, #ff6400);
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.asset-library-claude .alc-item:active { cursor: grabbing; }
+
+.asset-library-claude .alc-item img {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  border: none;
+  pointer-events: none;
+}
+
+.asset-library-claude .alc-name {
+  font-size: 0.7rem;
+  max-width: 84px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.85;
+}
+
+.asset-library-claude .alc-empty,
+.asset-library-claude .alc-error {
+  grid-column: 1 / -1;
+  opacity: 0.7;
+  font-style: italic;
+  padding: 12px;
+}
+
+.asset-library-claude .alc-error { color: #e08080; }
+
+.asset-library-claude .alc-foot {
+  font-size: 0.75rem;
+  opacity: 0.65;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 5px;
+}
+
+/* ── Chat portraits ─────────────────────────────────────────── */
+.chat-message .message-header .alc-portrait {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 36px;
+  object-fit: cover;
+  object-position: top;
+  border: 1px solid var(--color-border-dark, #782e22);
+  border-radius: 5px;
+  margin-right: 6px;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+/* ── Folder config dialog (Configure Folders settings button) ────────────── */
+
+.alc-folder-config .alc-folder-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+}
+
+.alc-folder-config .notes {
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.alc-folder-config .alc-folder-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--color-border-dark-tertiary, #4b4a44);
+  border-radius: 4px;
+}
+
+.alc-folder-config .alc-folder-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--color-border-dark-tertiary, #4b4a44);
+}
+
+.alc-folder-config .alc-folder-row:last-child { border-bottom: none; }
+
+.alc-folder-config .alc-folder-row > i.fa-folder {
+  flex: 0 0 auto;
+  opacity: 0.7;
+}
+
+.alc-folder-config .alc-folder-path {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.85rem;
+}
+
+.alc-folder-config .alc-folder-remove {
+  flex: 0 0 26px;
+  width: 26px;
+  height: 24px;
+  line-height: 1;
+  padding: 0;
+}
+
+.alc-folder-config .alc-folder-remove:hover {
+  color: #ff6b6b;
+  border-color: #ff6b6b;
+}
+
+.alc-folder-config .alc-folder-empty {
+  padding: 10px;
+  text-align: center;
+  opacity: 0.7;
+  font-style: italic;
+}
+
+.alc-folder-config .alc-folder-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 6px;
+}
+
+.alc-folder-config .alc-folder-actions button {
+  width: auto;
+  padding: 4px 12px;
+}
+
+.alc-folder-config .alc-folder-actions [data-action='addFolderFoundry'] {
+  opacity: 0.75;
+  font-size: 0.9em;
+}
+
+/* "/as" sticky-mode banner above the chat input */
+.alc-as-indicator {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  margin: 0 0 3px 0;
+  font-size: 0.85em;
+  border: 1px solid var(--color-border-light-tertiary, #7a7971);
+  border-radius: 4px;
+  background: rgba(140, 90, 20, 0.25);
+}
+.alc-as-indicator code { padding: 0 3px; }

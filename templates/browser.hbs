@@ -1,0 +1,54 @@
+<div class="alc-shell">
+
+  <header class="alc-bar">
+    <select name="root" title="Root folder">
+      {{#each roots}}
+      <option value="{{name}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+      {{/each}}
+    </select>
+    <input type="text" name="filter" placeholder="Filter this folder…" value="{{filter}}">
+    <button type="button" data-action="up" title="Up one folder"><i class="fa-solid fa-turn-up"></i></button>
+    <button type="button" data-action="refresh" title="Refresh"><i class="fa-solid fa-rotate"></i></button>
+  </header>
+
+  {{#if crumbs.length}}
+  <nav class="alc-crumbs">
+    {{#each crumbs}}
+    {{#if last}}<span class="alc-here">{{label}}</span>{{else}}<a data-action="crumb" data-path="{{path}}">{{label}}</a><span class="alc-sep">/</span>{{/if}}
+    {{/each}}
+    <span class="alc-count">{{count}} images</span>
+  </nav>
+  {{/if}}
+
+  {{#if error}}
+  <p class="alc-error">{{error}}</p>
+  {{/if}}
+
+  {{#if dirs.length}}
+  <div class="alc-dirs">
+    {{#each dirs}}
+    <button type="button" class="alc-dir" data-action="dir" data-path="{{path}}">
+      <i class="fa-solid fa-folder"></i> {{name}}
+    </button>
+    {{/each}}
+  </div>
+  {{/if}}
+
+  <div class="alc-grid">
+    {{#each files}}
+    <div class="alc-item" draggable="true" data-src="{{src}}" data-name="{{name}}" title="{{name}}">
+      <img src="{{src}}" loading="lazy" draggable="false">
+      <span class="alc-name">{{name}}</span>
+    </div>
+    {{/each}}
+    {{#unless files.length}}{{#unless error}}
+    <p class="alc-empty">No images in this folder{{#if filter}} matching the filter{{/if}}.</p>
+    {{/unless}}{{/unless}}
+  </div>
+
+  <footer class="alc-foot">
+    <i class="fa-solid fa-hand-pointer"></i>
+    Drag an image onto the scene — it lands as a 1-square token with <b>no actor</b>, named after the file. Select it and type in chat to speak as it.
+  </footer>
+
+</div>
