@@ -2,7 +2,7 @@
   "id": "asset-library-claude",
   "title": "Asset Library (Claude)",
   "description": "Roll20-style asset library: browse image folders and drag actorless tokens onto the scene. Includes a native /as chat command (no other module required).",
-  "version": "1.5.0",
+  "version": "1.5.1",
   "compatibility": {
     "minimum": "13",
     "verified": "14",

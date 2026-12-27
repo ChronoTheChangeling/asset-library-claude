@@ -718,7 +718,9 @@ Hooks.on("renderChatMessageHTML", (message, html) => {
     img.className = "alc-portrait";
     img.src = src;
     img.alt = message.alias ?? "";
-    img.loading = "lazy";
+    // Eager load: Foundry waits for every chat image before Chat finishes rendering.
+    // Lazy portraits stay incomplete off-screen and leave the sidebar unable to switch tabs.
+    img.loading = "eager";
     header.prepend(img);
   } catch (e) {}
 });

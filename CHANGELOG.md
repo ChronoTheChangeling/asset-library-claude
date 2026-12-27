@@ -1,5 +1,9 @@
 # Changelog — Asset Library (Claude)
 
+## v1.5.1 — 2026-12-27
+
+- **Chat portraits no longer lazy-load.** Foundry's Chat render waits for every image in the chat log, and an off-screen lazy portrait never finishes. That left the sidebar stuck on Chat in Foundry 14. Portraits now load immediately. Asset-browser thumbnails stay lazy.
+
 ## v1.4.1 — 2026-07-09
 
 - **`/as` now works when typed into chat.** Two problems, both fixed:
